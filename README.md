@@ -654,3 +654,7 @@ Examples for packages that could be in NUR:
 
 We have a matrix channel on [#nur:nixos.org](https://matrix.to/#/#nur:nixos.org).
 Apart from that we also read posts on [https://discourse.nixos.org](https://discourse.nixos.org/).
+
+## License
+
+Qompass-authored additions and modifications in this repository are licensed under the Apache License, Version 2.0 (see [LICENSE-APACHE-2.0.txt](LICENSE-APACHE-2.0.txt)). The upstream licence is preserved in [LICENSE](LICENSE) and continues to apply to the upstream code.
