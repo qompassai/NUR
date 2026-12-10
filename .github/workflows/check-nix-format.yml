@@ -21,6 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          persist-credentials: false
           fetch-depth: 2
       - name: Calculate changed files
         id: changed-files
@@ -32,9 +33,11 @@ jobs:
       - name: Install nixfmt
         run: "nix-env -f '<nixpkgs>' -iAP nixfmt-rfc-style"
       - name: Check that Nix files are formatted according to the RFC style
+        env:
+          CHANGED_FILES: ${{ steps.changed-files.outputs.changed_files }}
         run: |
           # List of changed files
-          changed_files="${{ steps.changed-files.outputs.changed_files }}"
+          changed_files="$CHANGED_FILES"
           
           # Convert the string of changed files into an array
           IFS=' ' read -r -a files <<< "$changed_files"

@@ -1,0 +1,10 @@
+# zizmor configuration — estate CI set (2026-12-09).
+# Documented acceptances only; everything not listed here is enforced.
+rules:
+  artipacked:
+    ignore:
+      # update.yml: the hourly update job rebases onto the default
+      # branch and pushes via an app token; checkout credential
+      # persistence is part of that job's git setup. Accepted and
+      # recorded in the CI-set application record (2026-12-09).
+      - update.yml
